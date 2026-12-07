@@ -1,0 +1,38 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<%-- Общая верхняя часть страниц: язык, шапка, меню, одноразовое сообщение --%>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<c:set var="lng" value="${empty sessionScope.lang ? 'ru' : sessionScope.lang}"/>
+<fmt:setLocale value="${lng}"/>
+<fmt:setBundle basename="i18n.messages"/>
+<!DOCTYPE html>
+<html lang="${lng}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><fmt:message key="app.title"/> - <fmt:message key="${pageTitleKey}"/></title>
+    <link rel="stylesheet" href="${ctx}/css/style.css">
+</head>
+<body>
+<header>
+    <div class="brand"><fmt:message key="app.title"/></div>
+    <nav>
+        <a href="${ctx}/app?action=list"><fmt:message key="nav.list"/></a>
+        <a href="${ctx}/app?action=history"><fmt:message key="nav.history"/></a>
+        <a href="${ctx}/app?action=addRateForm"><fmt:message key="nav.addRate"/></a>
+        <a href="${ctx}/app?action=addCurrencyForm"><fmt:message key="nav.addCurrency"/></a>
+        <a href="${ctx}/app?action=convert"><fmt:message key="nav.convert"/></a>
+    </nav>
+    <div class="lang">
+        <a href="${ctx}/app?action=lang&amp;value=ru" class="${lng == 'ru' ? 'active' : ''}">RU</a>
+        <a href="${ctx}/app?action=lang&amp;value=en" class="${lng == 'en' ? 'active' : ''}">EN</a>
+    </div>
+</header>
+<main>
+<c:if test="${not empty sessionScope.flashKey}">
+    <div class="ok"><fmt:message key="${sessionScope.flashKey}"/></div>
+    <c:remove var="flashKey" scope="session"/>
+</c:if>
+<c:if test="${not empty errorKey}">
+    <div class="error"><fmt:message key="${errorKey}"/></div>
+</c:if>
